@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>QR code de la cible</title>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:24px}.qr{display:inline-block;margin:16px;width:300px}.qr img{width:100%}h1{margin:0}p{color:#555}@media print{button{display:none}}</style></head>
+<body><h1 id="b">Cible</h1>
+<div class="qr" id="wifiBox"><img id="wifi" alt=""><p>① Connectez-vous au Wi-Fi</p></div>
+<div class="qr"><img src="qr.svg" alt="QR code"><p><span id="step2">②</span> Scannez pour jouer<br><b id="u"></b></p></div>
+<br><button onclick="print()">Imprimer</button>
+<script>
+fetch('api/info').then(r=>r.json()).then(i=>{b.textContent=i.board;u.textContent=i.url});
+wifi.onerror=()=>{wifiBox.remove();step2.remove()};wifi.src='qr.svg?wifi=1';
+</script></body></html>

@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenDartboard Companion (jeux, ring light WLED, client web)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/opt/opendartboard-companion
+ExecStart=/usr/bin/python3 -m odb_companion -c /etc/opendartboard-companion/config.json
+Restart=always
+RestartSec=3
+# Leave the CPU to the dart detection first
+Nice=10
+# Allows "http_port": 80 without running as root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

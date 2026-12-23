@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>OpenDartboard</title>
+</head>
+<body>
+<header>
+  <div><span id="board">…</span> <small id="gameLabel"></small></div>
+  <div class="status"><span id="pin" class="pin hidden"></span><span id="dotScorer" class="dot" title="Détection"></span><span id="dotServer" class="dot" title="Connexion"></span></div>
+</header>
+
+<main>
+  <!-- Lobby: no game or game free -->
+  <section id="lobby" class="hidden">
+    <h2>Nouvelle partie</h2>
+    <div class="games" id="gamePick">
+      <button data-kind="x01" data-start="501" class="sel">501</button>
+      <button data-kind="x01" data-start="301">301</button>
+      <button data-kind="cricket">Cricket</button>
+      <button data-kind="atc">Tour de l'horloge</button>
+    </div>
+    <label id="optDoubleOut" class="opt"><input type="checkbox" id="doubleOut" checked> Finir sur un double</label>
+    <h3>Joueurs</h3>
+    <ol id="playerList"></ol>
+    <form id="addPlayer"><input id="playerName" maxlength="20" placeholder="Prénom" autocomplete="off"><button>Ajouter</button></form>
+    <button id="startBtn" class="primary big" disabled>Lancer la partie</button>
+    <p id="busyNote" class="note hidden">Une partie est en cours sur cette cible.</p>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="hidden">
+    <div id="current" class="current">
+      <div class="who"><span id="curName"></span> <small id="roundInfo"></small></div>
+      <div id="curMain" class="main-num"></div>
+      <div id="curSub" class="sub"></div>
+      <div class="darts" id="darts"></div>
+      <div id="turnInfo" class="sub"></div>
+    </div>
+    <div id="controls" class="controls hidden">
+      <button id="undoBtn">↶ Annuler</button>
+      <button id="manualBtn">✎ Saisir</button>
+      <button id="nextBtn" class="primary">Joueur suivant ➜</button>
+    </div>
+    <div id="spectator" class="note hidden">
+      Vous regardez la partie. <button id="claimBtn" class="link">J'ai le code PIN</button>
+    </div>
+    <div id="scoreboard"></div>
+    <div class="footer-actions hidden" id="ownerActions"><button id="endBtn" class="link danger">Terminer la partie</button></div>
+  </section>
+
+  <section id="waiting" class="note">Connexion à la cible…</section>
+</main>
+
+<!-- Keypad for manual / corrected darts -->
+<dialog id="keypad">
+  <div class="kp-title" id="kpTitle">Saisir une fléchette</div>
+  <div class="mults"><button data-m="S" class="sel">Simple</button><button data-m="D">Double</button><button data-m="T">Triple</button></div>
+  <div class="nums" id="kpNums"></div>
+  <div class="mults"><button data-code="OUTER">25</button><button data-code="BULL">Bull 50</button><button data-code="MISS">Raté</button></div>
+  <button id="kpClose" class="link">Fermer</button>
+</dialog>
+
+<dialog id="pinDlg">
+  <form method="dialog" id="pinForm">
+    <p>Code PIN affiché sur le téléphone du joueur qui a lancé la partie :</p>
+    <input id="pinInput" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="off">
+    <div class="row"><button value="cancel" class="link">Annuler</button><button value="ok" class="primary">Rejoindre</button></div>
+  </form>
+</dialog>
+
+<div id="winner" class="overlay hidden">
+  <div><div class="trophy">🏆</div><div id="winnerName"></div>
+  <button id="rematchBtn" class="primary big">Rejouer</button>
+  <button id="newBtn" class="big">Nouvelle partie</button></div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+:root{--bg:#0e1116;--card:#181c24;--line:#2a303c;--fg:#eef1f5;--mut:#8b93a3;--acc:#2fd06f;--red:#ff4d4d;--gold:#ffc400}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+header small{color:var(--mut);margin-left:6px}
+.status{display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}.dot.ok{background:var(--acc)}
+.pin{font-size:.8rem;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.hidden{display:none!important}
+h2{margin:.2em 0 .6em}h3{margin:1.2em 0 .4em;color:var(--mut);font-weight:500;font-size:.95rem}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+button:disabled{opacity:.4}button.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#04170b;font-weight:600}
+button.big{width:100%;padding:16px;font-size:1.1rem;margin-top:16px}
+button.link{background:none;border:none;color:var(--acc);padding:6px}button.danger{color:var(--red)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--mut)}
+#playerList{padding-left:1.4em;margin:0}#playerList li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#playerList li button{padding:4px 10px}
+form#addPlayer{display:flex;gap:8px;margin-top:10px}
+input{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;flex:1;min-width:0}
+.note{color:var(--mut);text-align:center;padding:16px}
+.current{background:var(--card);border-radius:16px;padding:16px;text-align:center;border:2px solid var(--pc,var(--line))}
+.who{font-size:1.3rem;font-weight:600}.who small{color:var(--mut);font-weight:400;font-size:.85rem}
+.main-num{font-size:4.5rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.sub{color:var(--mut);min-height:1.3em}
+.darts{display:flex;gap:8px;justify-content:center;margin:12px 0 6px}
+.darts button{width:30%;padding:14px 4px;font-size:1.25rem;font-weight:700}
+.darts button.empty{color:var(--mut);font-weight:400}
+.darts button.T{color:var(--acc)}.darts button.D{color:var(--gold)}.darts button.B{color:var(--red)}
+.darts button.low::after{content:" ?";color:var(--gold)}
+.controls{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;margin:12px 0}
+.bust{color:var(--red)!important}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+tr.cur{background:#1d2430}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.mk{font-weight:700;letter-spacing:-1px}.mk.c{color:var(--acc)}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;width:min(94vw,460px);padding:16px}
+dialog::backdrop{background:#000a}
+.kp-title{text-align:center;margin-bottom:10px;font-weight:600}
+.mults{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nums button{padding:14px 0}
+.row{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+#pinInput{width:100%;font-size:2rem;text-align:center;letter-spacing:.4em}
+.overlay{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;text-align:center;z-index:5;padding:24px}
+.overlay>div{width:min(90vw,420px)}.trophy{font-size:5rem}#winnerName{font-size:2rem;font-weight:800}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);font-size:2.6rem;font-weight:900;opacity:0;pointer-events:none;transition:.25s;text-shadow:0 4px 20px #000;z-index:6;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.footer-actions{text-align:center;margin-top:24px}
